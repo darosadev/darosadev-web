@@ -1,12 +1,13 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { features } from '$lib/features';
 
 	let menuOpen = $state(false);
 	let menuMounted = $state(false);
 
 	const navItems = [
-		{ label: 'Projects', href: '#feed' },
-		{ label: 'Blog', href: '#feed' },
+		...(features.projectsTab ? [{ label: 'Projects', href: '#feed' }] : []),
+		...(features.blogTab ? [{ label: 'Blog', href: '#feed' }] : []),
 		{ label: 'About', href: '#about' },
 		{ label: 'Contact', href: '#contact' }
 	];
@@ -36,6 +37,16 @@
 		}
 	}
 
+	function handleHomeClick(e: MouseEvent) {
+		if (window.location.pathname === '/') {
+			e.preventDefault();
+			if (window.location.hash) {
+				history.replaceState(null, '', '/');
+			}
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+	}
+
 	onMount(() => {
 		const handleKey = (e: KeyboardEvent) => {
 			if (e.key === 'Escape' && menuOpen) {
@@ -50,7 +61,8 @@
 <header class="fixed top-0 left-0 right-0 z-50 border-b border-ctp-surface0/60 bg-ctp-crust/60 backdrop-blur-md">
 	<div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
 		<a
-			href="#top"
+			href="/"
+			onclick={handleHomeClick}
 			class="text-sm font-medium text-ctp-text hover:text-ctp-lavender transition-colors duration-200 shrink-0"
 		>
 			<span class="text-ctp-overlay0">&lt;</span>darosa.dev<span class="text-ctp-overlay0">/&gt;</span>
