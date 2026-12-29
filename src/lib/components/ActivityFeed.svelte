@@ -90,8 +90,8 @@
 		{:else}
 			<div class="flex flex-col gap-5">
 				{#each activities as activity}
-					{@const href = getCardHref(activity)}
-					{@const isExternal = activity.type !== 'Blog' && activity.type !== 'Project'}
+					{const href = $derived(getCardHref(activity))}
+					{const isExternal = $derived(activity.type !== 'Blog' && activity.type !== 'Project')}
 
 					{#if href}
 						<a
