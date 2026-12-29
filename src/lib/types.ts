@@ -1,4 +1,4 @@
-export type ActivityType = 'Blog' | 'Project' | 'Goodreads' | 'Micro';
+export type ActivityType = 'Blog' | 'Project';
 
 export interface Activity {
 	id: string;

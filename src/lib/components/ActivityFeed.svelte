@@ -1,34 +1,21 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { fetchGoodreads } from '#lib/goodreads';
-	import { fetchMicro } from '#lib/micro';
 	import type { Activity, ActivityType } from '#lib/types';
 
 	interface Props {
 		activities: Activity[];
 	}
 
-	let { activities: cmsActivities }: Props = $props();
-	let externalActivities = $state<Activity[]>([]);
-	let activities = $derived(
-		[...cmsActivities, ...externalActivities].sort(
-			(a, b) => new Date(b.date).getTime() - new Date(a.date).getTime()
-		)
-	);
-	let loading = $state(false);
+	let { activities }: Props = $props();
 
 	const tagColors: Record<ActivityType, string> = {
 		Blog: 'bg-ctp-surface0 text-ctp-blue border-ctp-blue',
-		Project: 'bg-ctp-surface0 text-ctp-green border-ctp-green',
-		Goodreads: 'bg-ctp-surface0 text-ctp-peach border-ctp-peach',
-		Micro: 'bg-ctp-surface0 text-ctp-mauve border-ctp-mauve'
+		Project: 'bg-ctp-surface0 text-ctp-green border-ctp-green'
 	};
 
 	const typeIcons: Record<ActivityType, string> = {
 		Blog: '📝',
-		Project: '⚡',
-		Goodreads: '📚',
-		Micro: '💬'
+		Project: '⚡'
 	};
 
 	function getCardHref(activity: Activity): string | undefined {
@@ -39,11 +26,6 @@
 	}
 
 	onMount(async () => {
-		const [goodreadsData, microData] = await Promise.all([fetchGoodreads(), fetchMicro()]);
-
-		externalActivities = [...goodreadsData, ...microData];
-		loading = false;
-
 		if (typeof window !== 'undefined') {
 			const gsap = await import('gsap');
 			const { ScrollTrigger } = await import('gsap/ScrollTrigger');
@@ -83,12 +65,7 @@
 			<div class="h-px flex-1 bg-ctp-surface0"></div>
 		</div>
 
-		{#if loading}
-			<div class="flex items-center justify-center py-20">
-				<div class="text-sm text-ctp-overlay0 animate-pulse">loading feed...</div>
-			</div>
-		{:else}
-			<div class="flex flex-col gap-5">
+		<div class="flex flex-col gap-5">
 				{#each activities as activity}
 					{const href = $derived(getCardHref(activity))}
 					{const isExternal = $derived(activity.type !== 'Blog' && activity.type !== 'Project')}
@@ -173,7 +150,6 @@
 						</article>
 					{/if}
 				{/each}
-			</div>
-		{/if}
+		</div>
 	</div>
 </section>
