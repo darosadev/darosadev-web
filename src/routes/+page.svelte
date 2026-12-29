@@ -4,6 +4,7 @@
 	import AboutSection from '$lib/components/AboutSection.svelte';
 	import ContactSection from '$lib/components/ContactSection.svelte';
 	import Footer from '$lib/components/Footer.svelte';
+	import { features } from '$lib/features';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -12,7 +13,9 @@
 {#if data.site?.heroEnabled ?? true}
 	<TerminalHero site={data.site} />
 {/if}
-<ActivityFeed activities={data.activities} />
+{#if features.latestActivity}
+	<ActivityFeed activities={data.activities} />
+{/if}
 <AboutSection site={data.site} />
 <ContactSection site={data.site} />
 <Footer />
