@@ -6,10 +6,23 @@
 		site: SiteContent | null;
 	}
 
+	interface TerminalLine {
+		text: string;
+		class: string;
+		suffix?: { text: string; class: string };
+		links?: { label: string; href: string }[];
+	}
+
 	let { site }: Props = $props();
 	const prompt = 'joaquim@darosa.dev:~$ cat welcome.md';
 
-	let lines = $derived([
+	let socialLinks = $derived([
+		{ label: 'github', href: site?.githubUrl ?? 'https://github.com/darosadev' },
+		{ label: 'x', href: site?.xUrl ?? 'https://x.com/darosadev' },
+		{ label: 'linkedin', href: site?.linkedinUrl ?? 'https://www.linkedin.com/in/joaquimacrosa/' }
+	]);
+
+	let lines = $derived<TerminalLine[]>([
 		{ text: `# ${site?.heroFileName ?? 'welcome.md'}`, class: 'text-ctp-mauve font-bold' },
 		{ text: '', class: '' },
 		{ text: `> ${site?.heroGreeting ?? "hey, i'm joaquim."}`, class: 'text-ctp-green' },
@@ -29,7 +42,7 @@
 		{
 			text: 'find me on: ',
 			class: 'text-ctp-subtext0',
-			suffix: { text: 'github  x  linkedin', class: 'text-ctp-sapphire underline underline-offset-4' }
+			links: socialLinks
 		}
 	]);
 
@@ -117,6 +130,21 @@
 							{line.text}
 							{#if line.suffix}
 								<span class={line.suffix.class}>{line.suffix.text}</span>
+							{/if}
+							{#if line.links}
+								<span class="text-ctp-sapphire">
+									{#each line.links as link, linkIdx}
+										{#if linkIdx > 0}{'  '}{/if}
+										<a
+											href={link.href}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="underline underline-offset-4 hover:text-ctp-lavender transition-colors duration-200"
+										>
+											{link.label}
+										</a>
+									{/each}
+								</span>
 							{/if}
 						</div>
 					{:else if i === currentLineIndex}

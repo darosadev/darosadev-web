@@ -1,22 +1,16 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { NavigationItem } from '$lib/types';
+	import { features } from '$lib/features';
 
-	const defaultNavItems: NavigationItem[] = [
-		{ label: 'Projects', href: '#feed' },
-		{ label: 'Blog', href: '#feed' },
+	let menuOpen = $state(false);
+	let menuMounted = $state(false);
+
+	const navItems = [
+		...(features.projectsTab ? [{ label: 'Projects', href: '#feed' }] : []),
+		...(features.blogTab ? [{ label: 'Blog', href: '#feed' }] : []),
 		{ label: 'About', href: '#about' },
 		{ label: 'Contact', href: '#contact' }
 	];
-
-	interface Props {
-		navItems?: NavigationItem[];
-	}
-
-	let { navItems }: Props = $props();
-	let items = $derived(navItems?.length ? navItems : defaultNavItems);
-	let menuOpen = $state(false);
-	let menuMounted = $state(false);
 
 	function openMenu() {
 		menuMounted = true;
@@ -43,6 +37,16 @@
 		}
 	}
 
+	function handleHomeClick(e: MouseEvent) {
+		if (window.location.pathname === '/') {
+			e.preventDefault();
+			if (window.location.hash) {
+				history.replaceState(null, '', '/');
+			}
+			window.scrollTo({ top: 0, behavior: 'smooth' });
+		}
+	}
+
 	onMount(() => {
 		const handleKey = (e: KeyboardEvent) => {
 			if (e.key === 'Escape' && menuOpen) {
@@ -57,7 +61,8 @@
 <header class="fixed top-0 left-0 right-0 z-50 border-b border-ctp-surface0/60 bg-ctp-crust/60 backdrop-blur-md">
 	<div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
 		<a
-			href="#top"
+			href="/"
+			onclick={handleHomeClick}
 			class="text-sm font-medium text-ctp-text hover:text-ctp-lavender transition-colors duration-200 shrink-0"
 		>
 			<span class="text-ctp-overlay0">&lt;</span>darosa.dev<span class="text-ctp-overlay0">/&gt;</span>
@@ -65,7 +70,7 @@
 
 		<!-- Desktop nav -->
 		<nav class="hidden sm:flex items-center gap-1">
-			{#each items as item}
+			{#each navItems as item}
 				<a
 					href={item.href}
 					class="px-3 py-1.5 text-xs font-medium text-ctp-subtext0 hover:text-ctp-text hover:bg-ctp-surface0/50 rounded-md transition-all duration-200"
@@ -135,7 +140,7 @@
 
 		<!-- Menu links -->
 		<nav class="flex flex-col items-center justify-center gap-2 flex-1 px-6 pb-14">
-			{#each items as item, i}
+			{#each navItems as item, i}
 				<a
 					href={item.href}
 					class="w-full max-w-xs text-center px-6 py-4 text-2xl font-medium text-ctp-subtext0 hover:text-ctp-text hover:bg-ctp-surface0/30 rounded-xl transition-all duration-300 ease-out"
