@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { fetchGoodreads } from '$lib/goodreads';
-	import { fetchMicro } from '$lib/micro';
-	import type { Activity, ActivityType } from '$lib/types';
+	import { fetchGoodreads } from '#lib/goodreads';
+	import { fetchMicro } from '#lib/micro';
+	import type { Activity, ActivityType } from '#lib/types';
 
 	interface Props {
 		activities: Activity[];

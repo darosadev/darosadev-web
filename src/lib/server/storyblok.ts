@@ -1,7 +1,7 @@
-import { env } from '$env/dynamic/private';
+import { STORYBLOK_DELIVERY_API_TOKEN } from '$app/env/private';
 import { renderRichText } from '@storyblok/js';
 import sanitizeHtml from 'sanitize-html';
-import type { Activity, ContentEntry, SiteContent } from '$lib/types';
+import type { Activity, ContentEntry, SiteContent } from '#lib/types';
 
 const API_URL = 'https://api.storyblok.com/v2/cdn';
 
@@ -70,7 +70,7 @@ function parseTypeSpeed(value: string | number | undefined): number | undefined 
 }
 
 function getToken(): string {
-	const token = env.STORYBLOK_DELIVERY_API_TOKEN;
+	const token = STORYBLOK_DELIVERY_API_TOKEN;
 	if (!token) throw new Error('STORYBLOK_DELIVERY_API_TOKEN is not configured');
 	return token;
 }

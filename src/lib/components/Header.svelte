@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { features } from '$lib/features';
+	import { features } from '#lib/features';
 
 	let menuOpen = $state(false);
 	let menuMounted = $state(false);

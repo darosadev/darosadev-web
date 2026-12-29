@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ActivityType, ContentEntry } from '$lib/types';
+	import type { ActivityType, ContentEntry } from '#lib/types';
 	import Footer from './Footer.svelte';
 
 	interface Props {
