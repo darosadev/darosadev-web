@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getContentEntry } from '$lib/server/storyblok';
+import { getContentEntry } from '#lib/server/storyblok';
 
 export async function load({ fetch, params, setHeaders, url }) {
 	const post = await getContentEntry('posts', params.slug, fetch);

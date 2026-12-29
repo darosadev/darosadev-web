@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { ActivityType, ContentEntry } from '$lib/types';
+	import type { ActivityType, ContentEntry } from '#lib/types';
 	import Footer from './Footer.svelte';
 
 	interface Props {
@@ -18,9 +18,7 @@
 
 	const tagColorMap: Record<ActivityType, string> = {
 		Blog: 'border-ctp-blue text-ctp-blue',
-		Project: 'border-ctp-green text-ctp-green',
-		Goodreads: 'border-ctp-peach text-ctp-peach',
-		Micro: 'border-ctp-mauve text-ctp-mauve'
+		Project: 'border-ctp-green text-ctp-green'
 	};
 
 	function formatDate(dateStr: string): string {

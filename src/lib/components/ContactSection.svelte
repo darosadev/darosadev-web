@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import type { SiteContent } from '$lib/types';
+	import type { SiteContent } from '#lib/types';
 
 	interface Props {
 		site: SiteContent | null;

@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { beforeNavigate, afterNavigate } from '$app/navigation';
 	import './layout.css';
-	import GridBackground from '$lib/components/GridBackground.svelte';
-	import Header from '$lib/components/Header.svelte';
-	import ScrollProgressButton from '$lib/components/ScrollProgressButton.svelte';
+	import GridBackground from '#lib/components/GridBackground.svelte';
+	import Header from '#lib/components/Header.svelte';
+	import ScrollProgressButton from '#lib/components/ScrollProgressButton.svelte';
 
 	let { children } = $props();
 

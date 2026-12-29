@@ -1,4 +1,4 @@
-import { getActivities, getSite } from '$lib/server/storyblok';
+import { getActivities, getSite } from '#lib/server/storyblok';
 
 export async function load({ fetch, setHeaders }) {
 	setHeaders({

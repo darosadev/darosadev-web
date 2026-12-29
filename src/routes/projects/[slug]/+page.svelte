@@ -1,5 +1,5 @@
 <script lang="ts">
-	import ContentView from '$lib/components/ContentView.svelte';
+	import ContentView from '#lib/components/ContentView.svelte';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
